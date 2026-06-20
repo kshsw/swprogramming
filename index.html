@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>드림스칼러 | 맞춤형 대학 장학금 추천 시스템</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- Header Section -->
+    <header>
+      <h1>드림스칼러 <span>Dream Scholar</span></h1>
+      <p>나의 학년, 성적, 소득구간, 거주지역을 입력하고 딱 맞는 장학금을 찾으세요.</p>
+    </header>
+
+    <!-- Main Content Layout -->
+    <main class="app-layout">
+      
+      <!-- Left Panel: Profile Forms -->
+      <section class="profile-panel">
+        <h2>내 조건 입력</h2>
+        <form id="profile-form" onsubmit="event.preventDefault();">
+          
+          <!-- 학년 입력 -->
+          <div class="form-group">
+            <label for="profile-grade">학년</label>
+            <select id="profile-grade" class="form-control" required>
+              <option value="" disabled selected>학년을 선택하세요</option>
+              <option value="1">1학년 (신입생)</option>
+              <option value="2">2학년</option>
+              <option value="3">3학년</option>
+              <option value="4">4학년</option>
+            </select>
+          </div>
+
+          <!-- 성적 입력 -->
+          <div class="form-group">
+            <label for="profile-gpa">직전학기 평점 (GPA)</label>
+            <input type="number" id="profile-gpa" class="form-control" 
+                   min="0.0" max="4.5" step="0.01" placeholder="4.5 만점 기준 (예: 3.50)" required>
+            <div class="range-hint">
+              <span>최소 0.0</span>
+              <span>최대 4.5</span>
+            </div>
+          </div>
+
+          <!-- 소득 구간 입력 -->
+          <div class="form-group">
+            <label for="profile-income">학자금 지원구간 (소득분위)</label>
+            <select id="profile-income" class="form-control" required>
+              <option value="" disabled selected>지원구간을 선택하세요</option>
+              <option value="0">기초생활수급자 / 차상위계층</option>
+              <option value="1">1구간</option>
+              <option value="2">2구간</option>
+              <option value="3">3구간</option>
+              <option value="4">4구간</option>
+              <option value="5">5구간</option>
+              <option value="6">6구간</option>
+              <option value="7">7구간</option>
+              <option value="8">8구간</option>
+              <option value="9">9구간</option>
+              <option value="10">10구간 (고소득층)</option>
+            </select>
+            <div id="income-helper" class="income-info">
+              소득구간을 선택하면 해당 구간에 맞는 지원 가능 여부가 판별됩니다.
+            </div>
+          </div>
+
+          <!-- 지역 입력 -->
+          <div class="form-group">
+            <label for="profile-region">출신/거주 지역</label>
+            <select id="profile-region" class="form-control" required>
+              <option value="" disabled selected>지역을 선택하세요</option>
+              <option value="서울">서울특별시</option>
+              <option value="경기">경기도</option>
+              <option value="인천">인천광역시</option>
+              <option value="강원">강원특별자치도</option>
+              <option value="충북">충청북도</option>
+              <option value="충남">충청남도</option>
+              <option value="대전">대전광역시</option>
+              <option value="세종">세종특별자치시</option>
+              <option value="전북">전북특별자치도</option>
+              <option value="전남">전라남도</option>
+              <option value="광주">광주광역시</option>
+              <option value="경북">경상북도</option>
+              <option value="경남">경상남도</option>
+              <option value="대구">대구광역시</option>
+              <option value="부산">부산광역시</option>
+              <option value="울산">울산광역시</option>
+              <option value="제주">제주특별자치도</option>
+            </select>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- Right Panel: Tabs, Results and Favorites -->
+      <section class="results-panel">
+        
+        <!-- Tab Navigation -->
+        <nav class="tabs-nav" role="tablist">
+          <button id="btn-tab-rec" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-rec">
+            맞춤 장학금 추천
+          </button>
+          <button id="btn-tab-fav" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-fav">
+            나의 보관함 (즐겨찾기)
+          </button>
+        </nav>
+
+        <!-- Tab 1: Recommendation List -->
+        <div id="panel-rec" class="tab-content active" role="tabpanel" aria-labelledby="btn-tab-rec">
+          <div id="rec-list" class="cards-grid">
+            <!-- Dynamic JavaScript Content goes here -->
+            <div class="empty-state">
+              <i>💡</i>
+              <p>왼쪽 조건 입력란에 정보를 채우시면 맞춤형 장학금 추천 목록이 여기에 나타납니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Favorites & Checklists -->
+        <div id="panel-fav" class="tab-content" role="tabpanel" aria-labelledby="btn-tab-fav">
+          <div id="fav-list" class="cards-grid">
+            <!-- Dynamic Favorites List with checklist progress goes here -->
+            <div class="empty-state">
+              <i>⭐</i>
+              <p>아직 관심 장학금으로 추가된 항목이 없습니다. 추천 카드에서 별(★)을 눌러 등록해보세요.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Scholarship Detail & Checklist Modal -->
+  <div id="detail-modal" class="modal-backdrop" aria-hidden="true" role="dialog">
+    <div class="modal-content">
+      
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h3 id="modal-name">장학금 명칭</h3>
+          <p id="modal-provider">제공 기관</p>
+        </div>
+        <button id="modal-close-btn" class="btn-close" aria-label="닫기">&times;</button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        
+        <!-- 신청 조건 -->
+        <section>
+          <h4 class="modal-section-title">📌 신청 자격 조건</h4>
+          <div id="modal-conditions" class="modal-section-content"></div>
+        </section>
+
+        <!-- 신청 방법 -->
+        <section>
+          <h4 class="modal-section-title">📂 신청 방법</h4>
+          <div id="modal-method" class="modal-section-content"></div>
+        </section>
+
+        <!-- 필수 제출 서류 및 준비 체크리스트 -->
+        <section>
+          <h4 class="modal-section-title">📋 준비해야 할 서류 (체크리스트)</h4>
+          <div id="modal-checklist" class="checklist-container">
+            <!-- Dynamic checkboxes will render here -->
+          </div>
+        </section>
+
+        <!-- 유의사항 -->
+        <section>
+          <h4 class="modal-section-title">⚠️ 신청 시 유의사항</h4>
+          <div id="modal-cautions" class="modal-section-content"></div>
+        </section>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Load Scholarship Data -->
+  <script src="data.js"></script>
+  <!-- Load App Logic -->
+  <script src="app.js" defer></script>
+
+</body>
+</html>
